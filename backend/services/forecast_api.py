@@ -90,6 +90,7 @@ async def get_forecast(city: str):
 
         return {
             "city": place["name"],
+            "country": place.get("country"),
             "latitude": lat,
             "longitude": lon,
             "forecast": result
