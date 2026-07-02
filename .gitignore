@@ -1,0 +1,22 @@
+# Python
+backend/__pycache__/
+backend/*.pyc
+backend/weather.db
+backend/.env
+
+# React
+frontend/node_modules/
+frontend/dist/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
