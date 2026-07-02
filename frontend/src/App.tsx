@@ -1,17 +1,47 @@
 import { useState } from "react";
+import axios from "axios";
 import "./App.css";
 
 function App() {
   const [city, setCity] = useState("");
+  const [weather, setWeather] = useState<any>(null);
+  const [forecast, setForecast] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  const searchWeather = async () => {
+    if (!city) return;
+
+    try {
+      setLoading(true);
+
+      // Current Weather
+      const weatherResponse = await axios.get(
+        `http://127.0.0.1:8000/live-weather/current?city=${city}`
+      );
+
+      setWeather(weatherResponse.data.data);
+
+      // Forecast
+      const forecastResponse = await axios.get(
+        `http://127.0.0.1:8000/forecast/5-day?city=${city}`
+      );
+
+      // IMPORTANT
+      setForecast(forecastResponse.data.data.forecast);
+    } catch (error) {
+      console.error(error);
+      alert("Unable to fetch weather");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="app">
       <div className="container">
         <h1>🌤 SkyCast Weather</h1>
 
-        <p className="subtitle">
-          Live Weather Dashboard
-        </p>
+        <p className="subtitle">Live Weather Dashboard</p>
 
         <div className="search-box">
           <input
@@ -21,22 +51,51 @@ function App() {
             onChange={(e) => setCity(e.target.value)}
           />
 
-          <button>Search</button>
+          <button onClick={searchWeather}>Search</button>
         </div>
 
         <div className="card">
           <h2>Current Weather</h2>
 
-          <p>🌡 Temperature : -- °C</p>
-          <p>💧 Humidity : -- %</p>
-          <p>💨 Wind Speed : -- km/h</p>
-          <p>☁ Description : --</p>
+          {loading ? (
+            <p>Loading...</p>
+          ) : weather ? (
+            <>
+              <p>📍 City : {weather.city}</p>
+              <p>🌡 Temperature : {weather.temperature} °C</p>
+              <p>💧 Humidity : {weather.humidity}%</p>
+              <p>💨 Wind Speed : {weather.wind_speed} km/h</p>
+              <p>☁ Description : {weather.description}</p>
+            </>
+          ) : (
+            <p>Search a city to view weather.</p>
+          )}
         </div>
 
         <div className="card">
-          <h2>5-Day Forecast</h2>
+          <h2>📅 5-Day Forecast</h2>
 
-          <p>No forecast available.</p>
+          {forecast.length === 0 ? (
+            <p>No forecast available.</p>
+          ) : (
+            <div className="forecast-grid">
+              {forecast.map((day, index) => (
+                <div className="forecast-item" key={index}>
+                  <h3>{day.date}</h3>
+
+                  <p>🌤 {day.weather}</p>
+
+                  <p>🌡 Max : {day.max_temperature}°C</p>
+
+                  <p>❄ Min : {day.min_temperature}°C</p>
+
+                  <p>🌧 Rain : {day.rain_probability}%</p>
+
+                  <p>💨 Wind : {day.max_wind_speed} km/h</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <footer>

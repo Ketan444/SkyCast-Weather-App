@@ -1,69 +1,85 @@
-body{
-  margin:0;
-  background:#edf4ff;
-  font-family:Arial,Helvetica,sans-serif;
+body {
+  margin: 0;
+  background: #edf4ff;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.app{
-  display:flex;
-  justify-content:center;
+.app {
+  display: flex;
+  justify-content: center;
 }
 
-.container{
-  width:900px;
-  padding:30px;
+.container {
+  width: 1000px;
+  padding: 30px;
 }
 
-h1{
-  text-align:center;
-  color:#1565c0;
+h1 {
+  text-align: center;
+  color: #1565c0;
 }
 
-.subtitle{
-  text-align:center;
-  color:#666;
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
 }
 
-.search-box{
-  display:flex;
-  gap:10px;
-  margin:30px 0;
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
 }
 
-.search-box input{
-  flex:1;
-  padding:15px;
-  border-radius:10px;
-  border:1px solid #ccc;
+.search-box input {
+  flex: 1;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
 }
 
-.search-box button{
-  padding:15px 30px;
-  border:none;
-  border-radius:10px;
-  background:#1565c0;
-  color:white;
-  cursor:pointer;
+.search-box button {
+  padding: 15px 30px;
+  background: #1565c0;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-.card{
-  background:white;
-  padding:20px;
-  border-radius:12px;
-  margin-bottom:20px;
-  box-shadow:0 5px 20px rgba(0,0,0,.1);
+.card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
 
-footer{
-  background:white;
-  padding:25px;
-  border-radius:12px;
-  text-align:center;
-  box-shadow:0 5px 20px rgba(0,0,0,.1);
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
 }
 
-footer a{
-  color:#1565c0;
-  text-decoration:none;
-  font-weight:bold;
+.forecast-item {
+  background: #f5f8ff;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+footer {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+footer a {
+  color: #1565c0;
+  font-weight: bold;
+  text-decoration: none;
 }
